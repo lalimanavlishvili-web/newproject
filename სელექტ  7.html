@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+    <div id="main-list" style="border: 1px solid #ccc; padding: 10px;">
+        <h3>ჩემი სია:</h3>
+    </div>
+<script>
+        // 1. ვქმნით ახალ 'div' ელემენტს
+        const myDiv = document.createElement('div');
+
+        // 2. ვამატებთ ტექსტს
+        myDiv.innerText = "ეს არის დინამიურად შექმნილი ბლოკი";
+
+        // 3. ვამატებთ კლასს (რომელიც CSS-ში შეიძლება გქონდეთ აღწერილი)
+        myDiv.className = "custom-box";
+
+        // 4. ვუცვლით ვიზუალს
+        myDiv.style.backgroundColor = "lightblue";
+        myDiv.style.padding = "10px";
+        myDiv.style.marginTop = "5px";
+
+        // 5. ვამატებთ გვერდზე არსებულ კონტეინერში
+        document.getElementById('main-list').appendChild(myDiv);
+    </script>
+
+</body>
+</html>

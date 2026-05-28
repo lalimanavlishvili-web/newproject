@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+
+<p class="text-item">პარაგრაფი 1</p>
+<p class="text-item">პარაგრაფი 2</p>
+<p class="text-item">პარაგრაფი 3</p>
+
+
+    <script>
+       // ვირჩევთ ყველა ელემენტს, რომელსაც აქვს კლასი 'text-item'
+const allParagraphs = document.querySelectorAll('.text-item');
+
+// ვიყენებთ forEach ციკლს, რადგან querySelectorAll აბრუნებს სიას
+allParagraphs.forEach((p, index) => {
+    // 1. ტექსტის შეცვლა (თითოეულს თავისი ნომერი მივაწეროთ)
+    p.innerText = `ეს არის განახლებული პარაგრაფი №${index + 1}`;
+    
+    // 2. ვიზუალის შეცვლა
+    p.style.color = "blue";
+    p.style.border = "1px dashed red"; // წყვეტილი ჩარჩო
+    
+    // 3. ზომის შეცვლა
+    p.style.marginBottom = "50px";
+    p.style.width = "50%";
+});
+
+
+    </script>
+
+</body>
+</html>

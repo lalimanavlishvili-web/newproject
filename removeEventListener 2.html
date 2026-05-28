@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<div id="area" style="width: 200px; height: 200px; border: 2px solid black;">
+    გამოძრავე მაუსი აქ
+</div>
+<button id="toggle-btn">მოძრაობის გათიშვა</button>
+
+    <script>
+        //ხშირად თამაშებში გვჭირდება მაუსის მოძრაობის (mousemove) გათიშვა, როცა თამაში პაუზდება.
+       const area = document.getElementById('area');
+const toggleBtn = document.getElementById('toggle-btn');
+
+// ფუნქცია, რომელიც კონსოლში წერს კოორდინატებს
+function trackMouse(event) {
+    area.innerText = `X: ${event.offsetX}, Y: ${event.offsetY}`;
+}
+
+// ვამატებთ მოძრაობის მოსმენას
+area.addEventListener('mousemove', trackMouse);
+
+// ღილაკზე დაჭერისას ვთიშავთ მოძრაობის აღქმას
+toggleBtn.addEventListener('click', function() {
+    area.removeEventListener('mousemove', trackMouse);
+    area.innerText = "ძიება შეჩერებულია.";
+    toggleBtn.disabled = true; // თავად ღილაკიც გავთიშოთ
+});
+
+
+    </script>
+
+</body>
+</html>

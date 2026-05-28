@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<div id="container">
+    </div>
+<button onclick="addNewElement()">დაამატე ელემენტი</button>
+
+
+    <script>
+     function addNewElement() {
+    // ნაბიჯი 1: ელემენტის შექმნა
+    const newParagraph = document.createElement('p');
+
+    // ნაბიჯი 2: ტექსტისა და კლასის მინიჭება
+    newParagraph.innerText = "მე ვარ ახლად შექმნილი პარაგრაფი!";
+    newParagraph.classList.add('my-new-style'); // ვამატებთ კლასს
+
+    // სტილის პირდაპირ მინიჭებაც შეგვიძლია
+    newParagraph.style.color = "purple";
+    newParagraph.style.fontWeight = "bold";
+
+    // ნაბიჯი 3: ადგილის პოვნა და ჩამატება
+    const parentDiv = document.getElementById('container');
+    parentDiv.appendChild(newParagraph); 
+
+}
+
+
+    </script>
+
+</body>
+</html>

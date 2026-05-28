@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+   
+<div id="content-area">
+    <p id="middle-p">მე ვარ შუაში მყოფი პარაგრაფი.</p>
+</div>
+
+<!--ზოგჯერ გვინდა, რომ ახალი ელემენტი არა ბოლოში, არამედ თავში ან სხვა ელემენტის გვერდით ჩაჯდეს.-->
+
+<script>
+      const area = document.getElementById('content-area');
+const middleP = document.getElementById('middle-p');
+
+// ა) ჩამატება თავში (Prepend)
+const firstElement = document.createElement('h2');
+firstElement.innerText = "მე სულ პირველი ვიქნები!";
+area.prepend(firstElement); 
+
+// ბ) ჩამატება კონკრეტული ელემენტის შემდეგ (After)
+const afterElement = document.createElement('span');
+afterElement.innerText = " --- მე პარაგრაფის შემდეგ ვარ.";
+afterElement.style.color = "red";
+middleP.after(afterElement);
+
+
+
+    </script>
+
+</body>
+</html>

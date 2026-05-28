@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM ელემენტების მოძიება</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        .highlight { color: blue; font-weight: bold; }
+        .box { border: 1px solid #ccc; padding: 10px; margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-header">ეს არის მთავარი სათაური (ID)</h1>
+    <div class="box my-class">პირველი ელემენტი კლასით</div>
+    <div class="box my-class">მეორე ელემენტი კლასით</div>
+    <p>პირველი პარაგრაფი (Tag p)</p>
+    <p>მეორე პარაგრაფი (Tag p)</p>
+
+    <script>
+        // --- 1. getElementById ---
+        // ეძებს მხოლოდ ერთ ელემენტს უნიკალური ID-ით
+        const header = document.getElementById('main-header');
+        header.style.color = 'darkgreen';
+        console.log('1. getElementById-ით ნაპოვნი ტექსტი:', header.innerText);
+
+
+        // --- 2. querySelector ---
+        // პოულობს პირველსავე ელემენტს, რომელიც
+        //  CSS სელექტორს ერგება
+        const firstBox = document.querySelector('.my-class');
+        firstBox.style.backgroundColor = '#f0f0f0';
+        console.log('2. querySelector-ით ნაპოვნი პირველი კლასი:', firstBox.innerText);
+
+
+        // --- 3. querySelectorAll ---
+        // პოულობს ყველა დამთხვევას და აბრუნებს NodeList-ს
+        const allBoxes = document.querySelectorAll('.my-class');
+        console.log('3. querySelectorAll-ით ნაპოვნი ელემენტების რაოდენობა:', allBoxes.length);
+        // ციკლით გადავლა ყველა ელემენტზე:
+        allBoxes.forEach((el, index) => {
+            el.innerHTML += ` (ნაპოვნია სიაში ინდექსით: ${index})`;
+        });
+//პირველი პარამეტრი (el): ეს არის თვითონ ის კონკრეტული HTML ელემენტი, რომელთანაც იმ წამს მივიდა ციკლი. (შეგიძლია დაარქვა box, element ან ნებისმიერი სხვა სახელი).
+
+//მეორე პარამეტრი (index): ეს არის ამ ელემენტის რიგითი ნომერი სიაში. პროგრამირებაში ათვლა იწყება 0-დან.
+//el.innerHTML += ` (ნაპოვნია სიაში ინდექსით: ${index})`;
+//el.innerHTML += ...: ეს ნიშნავს: "აიღე მიმდინარე ელემენტში არსებული ტექსტი და ბოლოში მიაწერე (მიამატე) ახალი ტექსტი".
+
+//${index}: აქ ჩაიწერება იმ ელემენტის ნომერი.
+
+//querySelectorAll და NodeList
+//ხაზი const allBoxes = document.querySelectorAll('.my-class'); პოულობს ყველა ელემენტს გვერდზე, რომელსაც აქვს კლასი .my-class. JavaScript მათ ათავსებს სპეციალურ სიაში, რომელსაც NodeList ჰქვია (წარმოიდგინე, როგორც ყუთი, რომელშიც ბევრი ნივთია ჩალაგებული).
+
+
+
+        // --- 4. getElementsByClassName ---
+        // აბრუნებს HTMLCollection-ს (ყველა ელემენტს ამ კლასით)
+        const classElements = document.getElementsByClassName('my-class');
+        console.log('4. getElementsByClassName-ით ნაპოვნი რაოდენობა:', classElements.length);
+
+
+        // --- 5. getElementsByTagName ---
+        // აბრუნებს ყველა კონკრეტულ ტეგს (ამ შემთხვევაში ყველა <p>)
+        const paragraphs = document.getElementsByTagName('p');
+        console.log('5. getElementsByTagName-ით ნაპოვნი პარაგრაფები:', paragraphs.length);
+        // მაგალითისთვის, შევუცვალოთ ფერი მეორე პარაგრაფს [1]
+        if(paragraphs.length > 1) {
+            paragraphs[1].classList.add('highlight');
+        }
+//აქ კოდი ეუბნება ბრაუზერს: "აიღე სიიდან მეორე პარაგრაფი და დაუმატე მას CSS კლასი სახელად highlight". ამის შემდეგ, ამ პარაგრაფზე გავრცელდება ის სტილები (მაგალითად, ფონი ან ფერი), რაც შენს CSS ფაილში გაქვს გაწერილი ამ კლასისთვის.
+    </script>
+    <!--getElementById: პოულობს სათაურს და ღებავს მწვანედ.
+
+querySelector: პოულობს პირველსავე ნაცრისფერ ბოქსს და უცვლის ფონს.
+
+querySelectorAll: პოულობს ორივე ბოქსს და თითოეულს ტექსტის ბოლოში უწერს თავის ნომერს (ინდექსს).
+
+getElementsByClassName და getElementsByTagName: კონსოლში გამოაქვს ინფორმაცია იმის შესახებ, თუ რამდენი ასეთი ელემენტი იპოვა დოკუმენტში.-->
+</body>
+</html>

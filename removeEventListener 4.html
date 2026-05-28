@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<input type="checkbox" id="agree"> ვეთანხმები წესებს
+<button id="submit-btn">გაგზავნა</button>
+
+    <script>
+       const checkbox = document.getElementById('agree');
+const submitBtn = document.getElementById('submit-btn');
+
+function alertUser() {
+    alert("ფორმა გაიგზავნა!");
+}
+
+// თავიდან მოვლენა არ გვაქვს. ვუსმენთ ჩეკბოქსის ცვლილებას.
+checkbox.addEventListener('change', function() {
+    if (checkbox.checked) {
+        // თუ მონიშნულია, ვამატებთ გაგზავნის ფუნქციას
+        submitBtn.addEventListener('click', alertUser);
+        submitBtn.style.opacity = "1";
+    } else {
+        // თუ მოვნიშნეთ და მერე ისევ მოვხსენით ნიშანი, ვაუქმებთ გაგზავნას
+        submitBtn.removeEventListener('click', alertUser);
+        submitBtn.style.opacity = "0.5";
+    }
+});
+
+
+
+    </script>
+
+</body>
+</html>

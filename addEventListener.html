@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<button id="click-btn">დამაკლიკე</button>
+<button id="hover-btn">მაუსი გადამატარე</button>
+
+
+
+
+
+    <script>
+      // 1. ელემენტების მოძიება
+const clickBtn = document.getElementById('click-btn');
+const hoverBtn = document.getElementById('hover-btn');
+
+// --- მოვლენა 1: დაკლიკებისას ტექსტის შეცვლა ---
+clickBtn.addEventListener('click', function() {
+    clickBtn.innerText = "ვაშა! ტექსტი შეიცვალა ✨";
+    clickBtn.style.backgroundColor = "lightgreen";
+});
+
+// --- მოვლენა 2: მაუსის გადატარებისას ფერის შეცვლა (Mouseover) ---
+hoverBtn.addEventListener('mouseover', function() {
+    hoverBtn.style.backgroundColor = "orange";
+    hoverBtn.style.color = "white";
+    hoverBtn.innerText = "მაუსი ჩემზეა! 🖱️";
+});
+
+// --- დამატებითი: მაუსის მოცილებისას ძველი ფერის დაბრუნება (Mouseout) ---
+hoverBtn.addEventListener('mouseout', function() {
+    hoverBtn.style.backgroundColor = "";
+    hoverBtn.style.color = "";
+    hoverBtn.innerText = "მაუსი გადამატარე";
+});
+
+
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+
+ <div class="card">
+    <h2 id="title">ძველი სათაური</h2>
+    <button onclick="changeContent()">დააჭირე შესაცვლელად</button>
+</div>
+
+    <script>
+        function changeContent() {
+    // ვირჩევთ სათაურს ID-ით
+    const title = document.querySelector('#title');
+    
+    // 1. ტექსტის შეცვლა
+    title.innerText = "სათაური განახლდა JavaScript-ით!";
+    
+    // 2. ფერების შეცვლა
+    title.style.color = "orange";
+    title.style.backgroundColor = "#222";
+    
+    // 3. ზომისა და ჩარჩოს შეცვლა
+    title.style.padding = "15px";
+    title.style.fontSize = "30px";
+    title.style.borderLeft = "10px solid orange"; // მხოლოდ მარცხენა ჩარჩო
+}
+
+    </script>
+
+</body>
+</html>

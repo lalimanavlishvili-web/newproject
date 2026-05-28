@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+    <h1 id="main-title">გამარჯობა მსოფლიო!</h1>
+    <div class="info-box">პირველი ინფორმაცია</div>
+    <div class="info-box">მეორე ინფორმაცია</div>
+    <p>ეს არის პირველი პარაგრაფი.</p>
+    <p>ეს არის მეორე პარაგრაფი.</p>
+
+    <script>
+        // --- JavaScript მოძიების მეთოდები ---
+
+        // 1. getElementById() - აბრუნებს ერთ კონკრეტულ 
+        // ელემენტს ID-ის მიხედვით
+        const title = document.getElementById('main-title');
+        console.log("ID-ით ნაპოვნი:", title.innerText);
+
+        // 2. getElementsByClassName() - აბრუნებს ყველა ელემენტს
+        //  მოცემული კლასით (HTMLCollection)
+        const boxes = document.getElementsByClassName('info-box');
+        console.log("კლასით ნაპოვნი რაოდენობა:", boxes.length);
+
+        // 3. getElementsByTagName() - აბრუნებს ყველა ელემენტს
+        //  ტეგის სახელით (HTMLCollection)
+        const paragraphs = document.getElementsByTagName('p');
+        console.log("ტეგით (p) ნაპოვნი რაოდენობა:", paragraphs.length);
+
+        // 4. querySelector() - აბრუნებს პირველსავე ელემენტს, 
+        // რომელიც CSS სელექტორს ერგება
+        // (შეგვიძლია გამოვიყენოთ .კლასისთვის, #ID-სთვის ან ტეგისთვის)
+        const firstBox = document.querySelector('.info-box');
+        console.log("querySelector-ით ნაპოვნი პირველი ბოქსი:", firstBox.innerText);
+
+        // 5. querySelectorAll() - აბრუნებს ყველა ელემენტს, 
+        // რომელიც სელექტორს ერგება (NodeList)
+        const allParagraphs = document.querySelectorAll('p');
+        console.log("querySelectorAll-ით ნაპოვნი პარაგრაფების რაოდენობა:", allParagraphs.length);
+        
+    </script>
+
+</body>
+</html>

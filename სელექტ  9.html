@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+   
+
+<script>
+      // 1. ვქმნით მთავარ კონტეინერს (div)
+const card = document.createElement('div');
+card.style.border = "2px solid #333";
+card.style.borderRadius = "8px";
+card.style.padding = "15px";
+card.style.width = "200px";
+
+// 2. ვქმნით სათაურს (h3) ბარათისთვის
+const title = document.createElement('h3');
+title.innerText = "პროდუქტის სახელი";
+title.style.margin = "0 0 10px 0";
+
+// 3. ვქმნით აღწერას (p)
+const description = document.createElement('p');
+description.innerText = "ეს არის დინამიურად შექმნილი ბარათის აღწერა.";
+description.style.fontSize = "14px";
+
+// 4. ვაერთიანებთ: სათაურს და აღწერას ვსვამთ ბარათში (card)
+card.appendChild(title);
+card.appendChild(description);
+
+// 5. ბარათს ვსვამთ გვერდის Body-ში
+document.body.appendChild(card);
+
+
+    </script>
+
+</body>
+</html>

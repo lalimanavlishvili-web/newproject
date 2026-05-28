@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<button id="counter-btn">დააჭირე (დარჩენილია 3)</button>
+<p id="msg"></p>
+
+    <script>
+        //წარმოიდგინეთ, გაქვთ ღილაკი, რომელიც მხოლოდ 3-ჯერ უნდა იმუშაოს, შემდეგ კი გაითიშოს.
+     const btn = document.getElementById('counter-btn');
+const msg = document.getElementById('msg');
+let count = 0;
+
+// 1. ვქმნით ფუნქციას
+function handleClick() {
+    count++;
+    let remaining = 3 - count;
+    btn.innerText = `დააჭირე (დარჩენილია ${remaining})`;
+    
+    if (count >= 3) {
+        // 2. როცა ლიმიტს მივაღწევთ, ვშლით მოვლენას
+        btn.removeEventListener('click', handleClick);
+        btn.innerText = "ლიმიტი ამოიწურა";
+        msg.innerText = "ღილაკი ახლა მკვდარია. 💀";
+    }
+}
+
+// 3. ვამატებთ მოვლენას
+btn.addEventListener('click', handleClick);
+
+
+
+
+    </script>
+
+</body>
+</html>

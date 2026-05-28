@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<img id="myImage" src="photo.jpg" alt="სურათი" style="width: 100px;">
+<button onclick="enlargeImage()">გადიდება</button>
+
+    <script>
+      function enlargeImage() {
+    const img = document.getElementById('myImage');
+    
+    // ზომის შეცვლა
+    img.style.width = "300px";
+    
+    // ჩარჩოს დამატება
+    img.style.border = "5px double red";
+    
+    //  სურათი გახდება მრგვალი
+    img.style.borderRadius = "50%"; 
+}
+
+    </script>
+
+</body>
+</html>

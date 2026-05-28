@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation მაგალითი</title>
+</head>
+<body>
+<button id="target-btn">დამაკლიკე (ფერს ვიცვლი)</button>
+<button id="remove-btn">მოვლენის წაშლა (გამორთვა)</button>
+<p id="status">სტატუსი: მოვლენა აქტიურია</p>
+
+    <script>
+     const targetBtn = document.getElementById('target-btn');
+const removeBtn = document.getElementById('remove-btn');
+const statusText = document.getElementById('status');
+
+// 1. ჯერ ვქმნით ფუნქციას ცალკე
+function changeColor() {
+    const randomColor = Math.floor(Math.random()*16777215).toString(16);
+    targetBtn.style.backgroundColor = "#" + randomColor;
+    console.log("ფერი შეიცვალა!");
+}
+
+// 2. ვამატებთ მოვლენას (addEventListener)
+targetBtn.addEventListener('click', changeColor);
+
+// 3. მეორე ღილაკზე დაჭერისას ვშლით პირველი ღილაკის მოვლენას
+removeBtn.addEventListener('click', function() {
+    // ვაშლით 'click' მოვლენას, რომელიც 'changeColor' ფუნქციას იძახებს
+    targetBtn.removeEventListener('click', changeColor);
+    
+    // ვიზუალური დასტური
+    statusText.innerText = "სტატუსი: მოვლენა წაშლილია! (ღილაკი აღარ მუშაობს)";
+    statusText.style.color = "red";
+    targetBtn.innerText = "გათიშულია";
+});
+
+//აქ იქმნება ფერის "გენერატორი". Math.random()-ით იქმნება შემთხვევითი 
+// რიცხვი, რომელიც გარდაიქმნება 
+// ფერის კოდად (მაგალითად: #ff5733).
+//მნიშვნელოვანია: ფუნქცია ცალკე იმიტომ წერია, რომ მოგვიანებით 
+// მისი სახელით (changeColor) წაშლა შევძლოთ.
+//JavaScript
+//targetBtn.addEventListener('click', changeColor);
+//ეს ხაზი ეუბნება პირველ ღილაკს: "ყოველთვის, როცა დაგაკლიკებენ, 
+// გამოიძახე changeColor ფუნქცია". ახლა ღილაკი ცოცხალია და ფერებს იცვლის.
+//მოვლენის წაშლა (removeEventListener)
+//ეს არის ამ კოდის ყველაზე საინტერესო ნაწილი. როდესაც მეორე ღილაკს (remove-btn) ვაჭერთ, სრულდება შემდეგი:
+//targetBtn.removeEventListener('click', changeColor);
+//ეს ბრძანება პირველ ღილაკს "აყრუებს". ის ეუბნება: "აღარ მოუსმინო
+//  click მოვლენას და აღარ გაუშვა changeColor ფუნქცია".
+    </script>
+
+</body>
+</html>
